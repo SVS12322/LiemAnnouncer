@@ -2,6 +2,19 @@
 
 Plugin thông báo cho Paper 1.20.4 – 1.21.x: chat tuần tự + BossBar có animation + lịch trình thời gian thực + toggle theo người chơi.
 
+## Y?u c?u
+
+- Paper/Purpur 1.20.4 - 1.21.x
+- Java 21
+
+
+## C?i ??t
+
+1. T?i `LiemAnnouncer-1.0.0.jar` t? m?c **Releases** (ho?c build ? d??i).
+2. B? v?o th? m?c `plugins/`.
+3. Kh?i ??ng l?i server.
+4. Ch?nh `plugins/LiemAnnouncer/config.yml` n?u c?n r?i `/reload confirm`.
+
 ## Tính năng
 
 **Chat announcements**
