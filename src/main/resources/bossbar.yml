@@ -1,0 +1,68 @@
+# ============================================================
+#  LiemAnnouncer — BOSSBAR ANIMATION
+#  File RIENG, de doc lap voi config.yml.
+#  Xoa file nay -> plugin tu fallback ve section bossbar trong config.yml.
+# ============================================================
+
+# Ghi chu: moi bossbar hien thi 'duration' giay, frame doi moi
+# 'refresh-interval' tick. 'priority' cao thang khi nhieu bar cung luc.
+bossbar:
+  announcements:
+
+    # ---------- 1. SU KIEN — uu tien cao, KHONG TAT DUOC ----------
+    event_bar:
+      can-toggle: false
+      priority: 100
+      # pinned = ghim co dinh, khong tham gia vong xoay
+      pinned: true
+      color: RED
+      # Chap nhan ca ten cu: SOLID | SEGMENTED_6 | SEGMENTED_10 | SEGMENTED_12 | SEGMENTED_20
+      overlay: SOLID
+      duration: 10
+      # -1 = thanh day, khong dem nguoc. 0 = dem nguoc tu day. >0 = bat dau tu ty le do
+      progress: -1
+      refresh-interval: 3
+      schedule:
+        day-of-month: '1-30'
+      frames:
+        - '&#FF5555&l⚡ SỰ KIỆN THÁNG 12 &#FFD700&l— THAM GIA /warp event'
+        - '&#FF7777&l⚡ SỰ KIỆN THÁNG 12 &#FFD700&l— THAM GIA /warp event'
+        - '&#FF9999&l⚡ SỰ KIỆN THÁNG 12 &#FFD700&l— THAM GIA /warp event'
+
+    # ---------- 2. GRADIENT — chay chuoi 8 giay, dem nguoc ----------
+    gradient_bar:
+      can-toggle: true
+      priority: 10
+      pinned: false
+      color: BLUE
+      overlay: SEGMENTED_10
+      duration: 8
+      # 0 = dem nguoc tu day trong 8 giay
+      progress: 0
+      refresh-interval: 2
+      frames:
+        - '<gradient:#47F8FF:#7FE6E6>&l✦ CHÀO MỪNG ĐẾN SERVER ✦</gradient>'
+        - '<gradient:#7FE6E6:#A6F822>&l✦ CHÀO MỪNG ĐẾN SERVER ✦</gradient>'
+        - '<gradient:#A6F822:#FFE24D>&l✦ CHÀO MỪNG ĐẾN SERVER ✦</gradient>'
+        - '<gradient:#FFE24D:#FF8A3D>&l✦ CHÀO MỪNG ĐẾN SERVER ✦</gradient>'
+        - '<gradient:#FF8A3D:#FF5E5E>&l✦ CHÀO MỪNG ĐẾN SERVER ✦</gradient>'
+        - '<gradient:#FF5E5E:#C85BD8>&l✦ CHÀO MỪNG ĐẾN SERVER ✦</gradient>'
+        - '<gradient:#C85BD8:#47F8FF>&l✦ CHÀO MỪNG ĐẾN SERVER ✦</gradient>'
+
+    # ---------- 3. MARQUEE — chu chay ngang ----------
+    marquee_bar:
+      can-toggle: true
+      priority: 5
+      pinned: false
+      color: PURPLE
+      overlay: SOLID
+      duration: 12
+      progress: -1
+      refresh-interval: 2
+      # frames = doi frame theo refresh-interval | marquee = cat cua so chu chay
+      mode: marquee
+      # Do rong cua so (ky tu, tinh theo plain-text)
+      width: 40
+      # Khi mode marquee chi dung frame dau lam nguon chu
+      frames:
+        - '&#C85BD8&l✦ Cảm ơn bạn đã ủng hộ server — /warp donate ✦'

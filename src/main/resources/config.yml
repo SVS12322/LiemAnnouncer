@@ -1,0 +1,97 @@
+# ============================================================
+#  LiemAnnouncer — Thông báo chat + BossBar có animation
+#  Hỗ trợ: &a legacy, &#RRGGBB hex, <gradient:..> MiniMessage
+#  PlaceholderAPI: %player_name%, %vault_eco_balance% ...
+#  BossBar nằm trong file riêng: bossbar.yml
+# ============================================================
+
+# ------------------ CHUNG ------------------
+# Múi giờ dùng cho toàn bộ schedule (Java ZoneId)
+timezone: 'Asia/Ho_Chi_Minh'
+
+# Định dạng ngày/giờ để nhập trong schedule và hiển thị
+date-format: 'dd/MM/yyyy HH:mm'
+
+settings:
+  # Prefix hiển thị trước thông báo chat (nếu dùng %prefix% trong lines)
+  prefix: '&#7FE6E6&l[Thông Báo] &f'
+  # Bật/tắt các hệ thống
+  chat-enabled: true
+  bossbar-enabled: true
+  # Ghi log khi đổi lịch / reload
+  debug: false
+  # Lưu trạng thái toggle
+  storage:
+    # YAML | SQLITE
+    type: YAML
+    # Chỉ dùng khi type = SQLITE
+    sqlite-file: 'players.db'
+
+# ============================================================
+#  CHAT ANNOUNCEMENTS
+#  Chạy tuần tự theo danh sách, mỗi mục giữ 'delay' giây rồi
+#  chuyển sang mục kế tiếp. Hết danh sách quay lại đầu.
+#  Mục không thỏa mãn schedule bị bỏ qua NGAY, không chen vào chu kỳ.
+# ============================================================
+chat:
+  # Nếu tắt hết các mục hợp lệ (schedule) -> nghỉ 'idle-delay' giây rồi thử lại
+  idle-delay: 30
+
+  announcements:
+    # ---------- 1. TIPS THƯỜNG — chạy 5 giây ----------
+    tips_basic:
+      can-toggle: true
+      delay: 5
+      # Bỏ trống schedule = chạy mọi lúc
+      lines:
+        - '&#7FE6E6&m                                                    '
+        - ' &#FFD700&l✦ &fMẹo: &eNhấn phím &fE &eđể mở túi đồ nhanh.'
+        - ' &7Bạn có thể dùng &f/warp mine &7để đào quặng kiếm tài nguyên.'
+        - '&#7FE6E6&m                                                    '
+
+    # ---------- 2. TIPS THƯỜNG — chạy 10 giây ----------
+    tips_economy:
+      can-toggle: true
+      delay: 10
+      lines:
+        - ' &#47F8FF&l✦ &fMẹo kiếm tiền: &aBán quặng tại &e/shop sell'
+        - ' &7Người chơi mới nên &f/kit starter &7trước khi đi farm.'
+
+    # ---------- 3. SỰ KIỆN — mồng 1 đến 30, KHÔNG TẮT ĐƯỢC ----------
+    event_thang12:
+      can-toggle: false
+      delay: 8
+      schedule:
+        # Chỉ chạy từ ngày 1 đến ngày 30 mỗi tháng
+        day-of-month: '1-30'
+        # Hoặc dùng khoảng ngày cụ thể (ưu tiên hơn day-of-month nếu cả hai có):
+        # start: '01/12/2026 00:00'
+        # end:   '30/12/2026 23:59'
+      lines:
+        - '&#FF5555&m                                                '
+        - ' &#FF5555&l⚡ &e&lSỰ KIỆN THÁNG 12 ĐANG DIỄN RA'
+        - ' &fTham gia ngay tại &e/warp event &fđể nhận thưởng.'
+        - ' &7Thời gian: &f01/12 → 30/12'
+        - '&#FF5555&m                                                '
+
+    # ---------- 4. CUỐI TUẦN — thứ 7 & CN, 19:00 - 22:00 ----------
+    weekend_bonus:
+      can-toggle: true
+      delay: 7
+      schedule:
+        day-of-week: [SATURDAY, SUNDAY]
+        # Khung giờ 19:00 - 22:00 (bỏ trống = cả ngày)
+        time-window: '19:00-22:00'
+      lines:
+        - ' &#22FF88&l✦ &a&lCUỐI TUẦN &f— &eXP x2 toàn server!'
+        - ' &7Áp dụng &f19:00–22:00 &7thứ 7 và Chủ nhật.'
+
+    # ---------- 5. HƯỚNG DẪN NGƯỜI MỚI — mọi lúc ----------
+    guide_newbie:
+      can-toggle: true
+      delay: 12
+      lines:
+        - ' &#FFD700&l✦ &fBạn mới vào server?'
+        - ' &7• &f/is &7— tạo đảo riêng'
+        - ' &7• &f/warp trade &7— đổi vật phẩm'
+        - ' &7• &f/skill &7— xem kỹ năng nghề'

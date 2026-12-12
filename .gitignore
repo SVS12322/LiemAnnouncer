@@ -1,0 +1,26 @@
+# Build output
+build/
+target/
+out/
+*.class
+
+# Dependencies (tu tai ve, khong dua binary ben thu 3 len repo)
+libs/
+
+# Database / runtime
+*.db
+*.db-journal
+*.sqlite
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+Thumbs.db
+.DS_Store

@@ -1,0 +1,29 @@
+name: LiemAnnouncer
+version: '1.0.0'
+main: vn.liem.liemannouncer.LiemAnnouncerPlugin
+api-version: '1.20'
+author: Liem
+description: Chat announcements + animated bossbars with real-time schedules
+
+softdepend:
+  - PlaceholderAPI
+
+commands:
+  thongbao:
+    description: Bat/tat thong bao
+    aliases: [tb, announce, announcer]
+    usage: /thongbao toggle [chat|bossbar]
+
+permissions:
+  liemannouncer.use:
+    description: Cho phep dung /thongbao
+    default: true
+  liemannouncer.toggle:
+    description: Cho phep bat/tat thong bao thuong
+    default: true
+  liemannouncer.admin:
+    description: Quan tri LiemAnnouncer
+    default: op
+  liemannouncer.bypass:
+    description: Van thay thong bao khi da tat (chi de test)
+    default: false
